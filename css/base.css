@@ -96,3 +96,4 @@ footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 2p
 }
 .sub .top { background: var(--ivory); color: var(--navy); }
 body:has(.open) .brand { transition: opacity .5s; } .js body:has(.open) .top:not(.solid) .brand { opacity: 0; pointer-events: none; }
+@media (max-height: 480px) { .stage .hint { display: none; } }

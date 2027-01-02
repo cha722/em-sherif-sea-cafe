@@ -21,6 +21,9 @@
   const reel = $('.reel'), go = d => reel.scrollBy({ left: d * innerWidth * .6, behavior: calm ? 'auto' : 'smooth' });
   $('#prev')?.addEventListener('click', () => go(-1)); $('#next')?.addEventListener('click', () => go(1));
   const top = $('.top'), open = $('.open');
+  // Fonts change the height of a page, so settle on the linked section once they are in
+  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (target) { let moved = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => { moved = true; }, { once: true, passive: true })); addEventListener('load', () => document.fonts.ready.then(() => [60, 500, 1200].forEach(ms => setTimeout(() => { if (!moved) target.scrollIntoView({ behavior: 'instant' }); }, ms)))); }
   if (calm) { top.classList.add('solid'); return; }
 
   if (window.Lenis && matchMedia('(hover: hover) and (pointer: fine)').matches) {
