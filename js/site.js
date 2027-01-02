@@ -3,7 +3,7 @@
   document.querySelectorAll('.tilegrid button').forEach(b => b.addEventListener('click', () => b.classList.toggle('flip')));
   const { $, calm, clamp, mix, ease, phone } = M, stage = $('.stage');
   if (calm) return;
-  const fit = c => { const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight; c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w, h }; };
+  const fit = c => { const d = Math.min(devicePixelRatio || 1, phone ? 1.5 : 2), w = c.clientWidth, h = c.clientHeight; c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w, h }; };
   if (stage) {
     const water = $('canvas', stage), pic = $('.pic', stage), pen = $('.pen', stage), hint = $('.hint', stage), drops = []; let v, lx = 0, ly = 0;
     const size = () => { if (!v || v.w !== water.clientWidth || v.h !== water.clientHeight) v = fit(water); }; M.resize.push(size); size();
@@ -28,7 +28,7 @@
     });
   }
   const sea = $('#shoal'); if (!sea) return;
-  M.track(sea.parentElement); let s = fit(sea), mx = -999, my = -999; const N = phone ? 34 : 70;
+  M.track(sea.parentElement); let s = fit(sea), mx = -999, my = -999; const N = phone ? 22 : 60;
   const fish = Array.from({ length: N }, (_, i) => ({ x: Math.random() * s.w, y: Math.random() * s.h, a: Math.random() * 6.3, z: .55 + (i * 37 % 10) / 14, s: 1 }));
   M.resize.push(() => { if (sea.clientWidth !== s.w || sea.clientHeight !== s.h) s = fit(sea); });
   sea.parentElement.addEventListener('pointermove', e => { const r = sea.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }); sea.parentElement.addEventListener('pointerleave', () => { mx = my = -999; });

@@ -58,7 +58,7 @@
     requestAnimationFrame(step);
   };
 
-  const see = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; see.unobserve(e.target); e.target.classList.add('in'); if (e.target.matches('.pen')) write(e.target); }), { rootMargin: '0px 0px -8% 0px' });
+  const see = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; see.unobserve(e.target); e.target.classList.add('in'); if (e.target.matches('.pen')) write(e.target); }), { rootMargin: '0px 0px -2% 0px' });
   document.fonts.ready.then(() => all('h2, .rv, .shot, .pen, [data-see]').forEach(el => see.observe(el)));
 
   const words = all('.read').map(p => { const w = p.textContent.split(' '); p.innerHTML = ''; p.append(...w.flatMap(x => { const s = document.createElement('span'); s.textContent = x; return [s, ' ']; })); return { p, s: all('span', p), n: -1 }; });
